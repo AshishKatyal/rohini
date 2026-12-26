@@ -83,6 +83,7 @@ a{color:var(--act)}a.tile{color:var(--ink);text-decoration:none}a.tile:hover{out
 .shu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin-top:16px}.shu button{aspect-ratio:1;border-radius:18px;border:1px dashed var(--line);font:30px Gloock,serif;overflow:hidden}.shu .has{background:var(--lotus);color:var(--deep);border:0}.shu i{font-style:normal;color:var(--mute);font-size:20px}.missl{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}.missl li{display:flex;gap:14px;align-items:baseline}.missl b{font:26px Gloock,serif;color:var(--act);min-width:20px}
 
 .dh{font-size:22px;margin:0 0 8px;color:#fff}.dclaim{color:#fff;font-weight:600;font-size:17px}
+@media(max-width:860px){footer .wrap{padding-bottom:96px}}
 
 /* Website version: answers follow the EN/Hindi switch, and the browser picks the voice */
 #lang,label[for=lang],.pair:has(#voc){display:none}
