@@ -16,3 +16,11 @@ function voice(){const s=window.speechSynthesis;if(!s)return null;let on=()=>{},
         u.lang=l==='hi'?'hi-IN':'en-IN';u.voice=v.find(v=>/in$/i.test(v.lang))||v[0]||null;u.rate=rate||1;left++;
         u.onstart=()=>{if(mine===run)on({state:'speaking'})};u.onend=u.onerror=()=>{if(mine===run&&!--left)on({state:'idle',reason:'completed'})};s.speak(u)}},
     stop:async()=>{run++;left=0;s.cancel();on({state:'idle',reason:'stopped'})},pause:async()=>{s.pause();on({state:'paused'})},resume:async()=>{s.resume();on({state:'speaking'})},setRate:async()=>{}}}
+// Installing the app: a button where the browser offers it, and a short tip on iPhone and iPad
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+{let ask=null;const el=i=>document.getElementById(i),show=(i,on)=>{const e=el(i);if(e)e.hidden=!on};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;show('install',true)});
+addEventListener('appinstalled',()=>{ask=null;show('install',false)});
+document.addEventListener('click',async e=>{if(e.target.id!=='install'||!ask)return;const a=ask;ask=null;show('install',false);a.prompt()});
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!matchMedia('(display-mode:standalone)').matches&&!navigator.standalone)addEventListener('DOMContentLoaded',()=>show('iosTip',true))}
