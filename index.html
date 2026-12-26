@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Rohini astrology</title>
+<meta name="description" content="An interactive astrology app. Enter birth details to get a birth chart, a Vedic kundli with dasha timeline, a daily horoscope, Panchang, muhurat finder, tarot, palm reading, numerology, remedies and compatibility, then ask questions by typing or by voice and get simple answers, shown and read aloud. The whole app switches between English and Hindi. Shown as a tappable zodiac wheel ringed with lotus petals in deep peacock green and pink. Also known as a horoscope, natal chart, janam kundali or guna matching app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Rozha+One&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 5 4 9 0 12-4-3-4-7 0-12zM3 9c5 0 8 2 9 7-5 1-8-2-9-7zM21 9c-5 0-8 2-9 7 5 1 8-2 9-7zM5 19c4 2.500 10 2.500 14 0"/></svg>Rohini</a>
+<nav id="nav" aria-label="Main" data-hl="मुख्य मेनू"></nav>
+<div class="ui" role="group" aria-label="Language"><button data-ui="en" lang="en" aria-label="English">EN</button><button data-ui="hi" lang="hi" aria-label="हिन्दी">हिन्दी</button></div>
+<button id="who" class="who" aria-haspopup="dialog"></button></header>
+<main>
+<section class="hero" id="hero"><div class="wrap">
+ <div class="sky"><svg id="wheel" viewBox="0 0 700 700" role="group" aria-label="Birth chart wheel. Tap a planet for its meaning." data-hl="जन्म कुंडली चक्र। अर्थ के लिए ग्रह को छुएँ।"></svg></div>
+ <div class="side" id="side"></div>
+</div></section>
+<section class="body"><div class="wrap" id="body"></div></section>
+</main>
+<footer><div class="wrap"><p data-hi="ग्रहों की स्थिति असली खगोल गणना है। उनके अर्थ परंपरा से हैं, सोच-विचार और आनंद के लिए। कृपया इलाज, कानून या पैसे के फ़ैसले इनसे न लें।">Planet positions are calculated astronomy. Their meanings are tradition, for reflection and enjoyment. Please don’t use them for medical, legal or money decisions.</p></div></footer>
+<div id="voice" hidden><div id="vbox" hidden><p id="vstate" role="status"></p><p id="vtext"></p><div class="chips"><button id="v-done" data-hi="अभी भेजें">Send now</button><button id="v-cancel" data-hi="रद्द करें">Cancel</button><button id="v-pause" data-hi="रोकें">Pause</button><button id="v-stop" data-hi="बोलना बंद करें">Stop speaking</button><button id="v-ok" data-hi="बंद करें">Close</button></div></div>
+<button id="v-mic" data-mic aria-label="Ask by voice"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7"/></svg></button></div>
+<dialog id="info" aria-labelledby="infoT"><button class="x" data-close aria-label="Close" data-hl="बंद करें">×</button><div id="infoB"></div></dialog>
+<dialog id="people" aria-labelledby="peopleT"><button class="x" data-close aria-label="Close" data-hl="बंद करें">×</button>
+ <h2 id="peopleT" data-hi="आपकी कुंडलियाँ">Your charts</h2><div id="plist"></div>
+ <form id="form"><h3 id="formT">Add a birth chart</h3>
+ <label><span data-hi="नाम">Name</span><input id="f-name" required maxlength="40" autocomplete="off"></label>
+ <div class="two"><label><span data-hi="जन्म तिथि">Birth date</span><input id="f-date" type="date" required min="1800-01-01" max="2100-12-31"></label>
+ <label><span data-hi="जन्म समय">Birth time</span><input id="f-time" type="time" value="12:00"></label></div>
+ <label class="chk"><input id="f-unk" type="checkbox"> <span data-hi="मुझे जन्म समय नहीं पता">I don’t know the birth time</span></label>
+ <label><span data-hi="जन्म स्थान">Birth place</span><input id="f-place" required placeholder="Type a city" data-hl="शहर का नाम (अंग्रेज़ी में)" autocomplete="off"></label><div id="hits"></div>
+ <details id="more"><summary data-hi="शहर नहीं मिला? अक्षांश-देशांतर भरिए">City not listed? Enter coordinates</summary><div class="two"><label><span data-hi="अक्षांश">Latitude</span><input id="f-lat" type="number" step="any" min="-89" max="89"></label><label><span data-hi="देशांतर">Longitude</span><input id="f-lon" type="number" step="any" min="-180" max="180"></label></div><label><span data-hi="समय क्षेत्र">Time zone</span><select id="f-tz"></select></label></details>
+ <p id="ferr" role="alert"></p><button class="go" id="f-save" data-hi="मेरी कुंडली दिखाएँ">Show my chart</button> <button type="button" class="ghost" id="f-new" hidden data-hi="बदलाव रद्द करें">Cancel editing</button>
+ <p class="note" id="store" data-hi="यह सिर्फ़ इसी ब्राउज़र में सहेजा जाता है, कहीं भेजा नहीं जाता। ब्राउज़र का डेटा मिटाने पर यह भी मिट जाएगा।">Saved only in this browser and never sent anywhere. Clearing your browser data removes it.</p></form></dialog>
+<script src="astronomy.browser.min.js"></script>
+<script src="web.js"></script><script src="data.js"></script><script src="hindi.js"></script><script src="engine.js"></script><script src="panchang.js"></script><script src="tarot.js"></script><script src="numbers.js"></script><script src="palm.js"></script><script src="more.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,48 @@
+// 78 cards. Majors: name, Hindi name, linked planet or sign, upright, reversed, then both in Hindi.
+const MAJOR=[
+['The Fool','मूर्ख यात्री','Uranus','A fresh start. Take the first step before everything feels ready.','You may be leaping without looking. Check one fact first.','नई शुरुआत। सब तैयार होने का इंतज़ार किए बिना पहला कदम उठाइए।','बिना देखे छलाँग लग सकती है। पहले एक बात जाँच लीजिए।'],
+['The Magician','जादूगर','Mercury','You already have the tools. Focus and use them.','Energy is scattered, or someone is overselling. Ask plain questions.','साधन आपके पास पहले से हैं। ध्यान लगाकर उनका उपयोग कीजिए।','ऊर्जा बिखरी है, या कोई बढ़ा-चढ़ाकर बता रहा है। सीधे सवाल पूछिए।'],
+['The High Priestess','महायोगिनी','Moon','Be quiet and listen. You know more than you think.','You are ignoring a gut feeling. Give it a hearing.','शांत रहकर सुनिए। आप जितना सोचते हैं उससे ज़्यादा जानते हैं।','मन की आवाज़ अनसुनी हो रही है। उसे सुनिए।'],
+['The Empress','महारानी','Venus','Growth, comfort and care. What you nurture will bloom.','You give to all but yourself. Refill first.','पोषण, सुख और देखभाल। जिसे सींचेंगे वह खिलेगा।','सबको देते-देते आप खुद छूट रहे हैं। पहले अपना ध्यान रखिए।'],
+['The Emperor','सम्राट','Aries','Set order, rules and limits. Calm leadership works.','Too much control, or none at all. Loosen or tighten with care.','व्यवस्था और सीमाएँ बनाइए। शांत नेतृत्व काम करेगा।','नियंत्रण बहुत ज़्यादा है या बिल्कुल नहीं। संतुलन बनाइए।'],
+['The Hierophant','धर्मगुरु','Taurus','Learn from a teacher or a tested tradition.','An old rule may no longer fit you. Question it kindly.','किसी गुरु या परखी हुई परंपरा से सीखिए।','कोई पुराना नियम अब शायद आप पर न जमे। आदर से सवाल कीजिए।'],
+['The Lovers','प्रेमी','Gemini','A choice of the heart. Pick what matches your values.','Something is out of step in a bond or a decision. Talk it out.','दिल का फ़ैसला। वही चुनिए जो आपके मूल्यों से मिले।','रिश्ते या फ़ैसले में तालमेल नहीं है। खुलकर बात कीजिए।'],
+['The Chariot','रथ','Cancer','Drive and willpower. Keep your eyes on one goal.','You are pulled two ways. Stop, choose, then go.','इच्छाशक्ति और गति। नज़र एक लक्ष्य पर रखिए।','मन दो दिशाओं में खिंच रहा है। रुकिए, चुनिए, फिर बढ़िए।'],
+['Strength','शक्ति','Leo','Gentle courage wins. Patience is your power now.','Self-doubt is loud. Remember what you have already survived.','कोमल साहस जीतता है। अभी धैर्य ही आपकी शक्ति है।','खुद पर शक हावी है। याद कीजिए, आप क्या-क्या पार कर चुके हैं।'],
+['The Hermit','एकांतवासी','Virgo','Step back and think. The answer needs quiet.','You have been alone with it too long. Reach out.','थोड़ा हटकर सोचिए। जवाब को शांति चाहिए।','आप बहुत देर से अकेले जूझ रहे हैं। किसी से बात कीजिए।'],
+['Wheel of Fortune','भाग्य चक्र','Jupiter','Things are turning. Stay flexible and catch the change.','A slow patch. It will turn, so save your strength.','समय बदल रहा है। लचीले रहिए और बदलाव को अपनाइए।','धीमा दौर है। यह भी बदलेगा, ताकत बचाकर रखिए।'],
+['Justice','न्याय','Libra','Be fair and honest. Results follow what was done.','Something is not balanced. Own your part and fix it.','निष्पक्ष और सच्चे रहिए। जैसा किया, वैसा फल।','कुछ असंतुलित है। अपना हिस्सा मानिए और सुधारिए।'],
+['The Hanged Man','उलटा साधक','Neptune','Pause and look from another angle.','Waiting has become avoiding. Make a small move.','रुकिए और दूसरे कोण से देखिए।','इंतज़ार अब टालना बन गया है। एक छोटा कदम उठाइए।'],
+['Death','परिवर्तन','Scorpio','One chapter ends so another can begin. It means change, not actual death.','You are holding on to something finished. Let it go gently.','एक अध्याय खत्म होता है ताकि नया शुरू हो। इसका अर्थ बदलाव है, सचमुच की मृत्यु नहीं।','जो पूरा हो चुका, उसे आप पकड़े हुए हैं। धीरे से जाने दीजिए।'],
+['Temperance','संयम','Sagittarius','Mix, balance and take your time. The middle path works.','Something is in excess. Cut back a little.','मिलाइए, संतुलन रखिए, जल्दी मत कीजिए। बीच का रास्ता सही है।','किसी चीज़ की अति है। थोड़ा कम कीजिए।'],
+['The Devil','मोह का बंधन','Capricorn','A habit or fear has a hold on you. You can loosen it.','You are breaking free. Keep going.','कोई आदत या डर आपको बाँधे हुए है। आप उसे ढीला कर सकते हैं।','आप बंधन से छूट रहे हैं। बढ़ते रहिए।'],
+['The Tower','मीनार','Mars','A sudden shake-up clears what was weak. Rebuild honestly.','You feel the crack already. Act before it breaks.','अचानक हलचल कमज़ोर चीज़ें हटाती है। सच्चाई से फिर बनाइए।','दरार दिख रही है। टूटने से पहले कदम उठाइए।'],
+['The Star','तारा','Aquarius','Hope and healing. Keep faith and keep going.','Hope feels far. Do one small thing that restores you.','आशा और उपचार। भरोसा रखिए और चलते रहिए।','आशा दूर लगती है। एक छोटा काम कीजिए जो आपको ताज़ा करे।'],
+['The Moon','चाँदनी','Pisces','Not everything is clear yet. Do not decide in the fog.','The fog lifts. A worry shrinks once you name it.','अभी सब साफ़ नहीं है। धुंध में फ़ैसला मत कीजिए।','धुंध छँट रही है। डर का नाम लेते ही वह छोटा हो जाता है।'],
+['The Sun','सूरज','Sun','Joy, warmth and clear success. Share it.','Good things are here, but you may be missing them. Look again.','खुशी, गर्मजोशी और साफ़ सफलता। इसे बाँटिए।','अच्छी बातें पास हैं, पर शायद दिख नहीं रहीं। फिर से देखिए।'],
+['Judgement','जागृति','Pluto','A wake-up call. Forgive the past and answer it.','You judge yourself too hard. Learn the lesson and move on.','जागने का बुलावा। बीते को क्षमा कीजिए और आगे बढ़िए।','आप खुद को बहुत कठोरता से तौल रहे हैं। सीख लीजिए और बढ़िए।'],
+['The World','संपूर्णता','Saturn','A goal is reached. Celebrate, then choose the next.','Nearly done. Finish the last small piece.','लक्ष्य पूरा होता है। जश्न मनाइए, फिर अगला चुनिए।','काम लगभग पूरा है। आखिरी छोटा हिस्सा निपटाइए।']];
+const SUIT=[
+{n:'Cups',h:'प्याले',en:'In feelings and relationships',hi:'भावनाओं और रिश्तों में',p:'M5 4h14c0 6-2.500 9-7 9S5 10 5 4zM12 13v6M8 20h8'},
+{n:'Swords',h:'तलवारें',en:'In thoughts and conversations',hi:'सोच और बातचीत में',p:'M12 2v14M9 16h6M12 16v5M10.500 4 12 2l1.500 2'},
+{n:'Wands',h:'छड़ियाँ',en:'In work and ambition',hi:'काम और महत्वाकांक्षा में',p:'M7 21 16 6M14 8c-2-3 1-5 4-5 0 3-1 6-4 5zM11 14c3 0 4 1 5 3'},
+{n:'Pentacles',h:'सिक्के',en:'In money, health and home',hi:'धन, सेहत और घर में',p:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 7l5 5-5 5-5-5z'}];
+const RANK=[['Ace','इक्का','a new seed is offered. Say yes to it.','a start is delayed. Prepare a little more.','नया बीज मिल रहा है। इसे अपनाइए।','शुरुआत में देरी है। थोड़ी और तैयारी कीजिए।'],
+['Two','दुक्की','two sides look for balance. Meet in the middle.','a choice is being avoided. Name it.','दो पक्ष संतुलन खोज रहे हैं। बीच में मिलिए।','कोई फ़ैसला टल रहा है। उसे साफ़ पहचानिए।'],
+['Three','तिक्की','good company helps you grow. Work with others.','a group feels off. Clear the air.','अच्छा साथ आगे बढ़ाता है। मिलकर काम कीजिए।','समूह में खटास है। बात साफ़ कीजिए।'],
+['Four','चौकी','rest and firm ground are needed.','you are stuck in a safe place. Stretch a little.','आराम और ठोस ज़मीन चाहिए।','सुरक्षित जगह में अटकाव है। थोड़ा आगे बढ़िए।'],
+['Five','पंजा','a loss or quarrel teaches something. Look at what remains.','the hard part is passing. Accept help.','हानि या झगड़ा कुछ सिखाता है। जो बचा है उसे देखिए।','कठिन समय बीत रहा है। मदद स्वीकार कीजिए।'],
+['Six','छक्का','kindness and movement bring relief.','you look back too often. Face forward.','दया और बदलाव से राहत मिलती है।','नज़र बार-बार पीछे जाती है। आगे देखिए।'],
+['Seven','सत्ता','many options, so test before you trust.','the confusion clears. Pick one path.','विकल्प कई हैं, भरोसे से पहले परखिए।','उलझन सुलझ रही है। एक रास्ता चुनिए।'],
+['Eight','अट्ठा','steady effort changes things. Keep at it.','effort is going in the wrong place. Adjust.','लगातार मेहनत बदलाव लाती है। लगे रहिए।','मेहनत गलत जगह लग रही है। दिशा बदलिए।'],
+['Nine','नहला','you are close. Trust what you have built.','worry is bigger than the problem. Rest first.','आप करीब हैं। जो बनाया है उस पर भरोसा रखिए।','चिंता समस्या से बड़ी हो गई है। पहले आराम कीजिए।'],
+['Ten','दहला','a cycle is complete. Share it, or put the load down.','you carry too much. Hand some over.','एक चक्र पूरा हुआ। खुशी बाँटिए या बोझ उतारिए।','बोझ ज़्यादा है। कुछ दूसरों को सौंपिए।'],
+['Page','सेवक','a message or a beginner’s mind helps. Stay curious.','news is late or careless. Double-check it.','कोई संदेश या सीखने वाला मन काम आएगा। जिज्ञासु रहिए।','खबर देर से या अधूरी है। दोबारा जाँचिए।'],
+['Knight','योद्धा','move with purpose.','haste or delay causes trouble. Fix the pace.','उद्देश्य के साथ बढ़िए।','जल्दबाज़ी या देरी परेशानी दे रही है। गति ठीक कीजिए।'],
+['Queen','रानी','care, wisdom and calm lead the way.','you are drained. Protect your energy.','देखभाल, समझ और शांति राह दिखाती है।','ऊर्जा कम है। उसे बचाइए।'],
+['King','राजा','mature control brings results. Lead by example.','power is used badly. Choose fairness.','परिपक्व नियंत्रण नतीजे देता है। उदाहरण बनकर दिखाइए।','शक्ति का गलत उपयोग है। न्याय चुनिए।']];
+function card(i,rev){if(i<22){const m=MAJOR[i];return{name:$L(m[0],m[1]),en:m[0],g:G[m[2]],link:m[2],text:$L(m[3+rev],m[5+rev]),num:i}}
+  const s=SUIT[Math.floor((i-22)/14)],r=(i-22)%14,k=RANK[r];return{name:$L(`${k[0]} of ${s.n}`,`${s.h}: ${k[1]}`),en:`${k[0]} of ${s.n}`,g:s.p,pips:r<10?r+1:1,court:r>9?$L(k[0],k[1]):'',text:$L(`${s.en}, ${k[2+rev]}`,`${s.hi}: ${k[4+rev]}`)}}
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+function draw(n){const d=[...Array(78).keys()],o=[];while(o.length<n)o.push({i:d.splice(rnd(d.length),1)[0],rev:rnd(3)===0?1:0,open:0});return o}
+const dayCard=key=>{let h=2166136261;for(const c of key){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1540483477);h^=h>>>15;h>>>=0;return{i:h%78,rev:(h>>>9)%3===0?1:0,open:0}};
